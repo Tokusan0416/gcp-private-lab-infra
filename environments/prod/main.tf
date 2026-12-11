@@ -62,3 +62,65 @@ module "budget_overall" {
   currency_code    = "JPY"
   alert_thresholds = [0.5, 0.8, 1.0]
 }
+
+# --- GCS buckets ---
+module "gcs" {
+  source = "../../modules/gcs"
+
+  project_id = var.project_id
+
+  buckets = {
+    tenhou-log-raw = {
+      location = "US"
+    }
+  }
+
+  labels = {
+    managed_by = "terraform"
+    project    = "tenhou-analytics"
+  }
+}
+
+# --- Artifact Registry ---
+module "artifact_registry" {
+  source = "../../modules/artifact-registry"
+
+  project_id = var.project_id
+  location   = var.region
+
+  repositories = {
+    cloud-run-source-deploy = {
+      description = "Cloud Run source deployments"
+    }
+    streamlit-itunes-music = {
+      description = "Streamlit iTunes Music app"
+    }
+    tenhou-apps = {
+      description = "天鳳分析アプリ用Dockerイメージ"
+    }
+  }
+
+  labels = {
+    managed_by = "terraform"
+  }
+}
+
+# --- IAM: Service Accounts ---
+module "iam" {
+  source = "../../modules/iam"
+
+  project_id = var.project_id
+
+  service_accounts = {
+    github-actions = {
+      display_name = "GitHub Actions CI/CD"
+    }
+    mahjong-dashboard = {
+      display_name = "Mahjong Dashboard"
+    }
+    nba-analysis-viewer = {
+      display_name = "nba-analysis-viewer"
+      description  = "StreamlitのNBA分析アプリ用"
+    }
+  }
+}
