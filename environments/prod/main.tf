@@ -57,10 +57,10 @@ module "budget_overall" {
   billing_account_id = var.billing_account_id
   project_id         = var.project_id
   project_number     = var.project_number
-  display_name     = "private-lab monthly budget"
-  budget_amount    = var.budget_amount
-  currency_code    = "JPY"
-  alert_thresholds = [0.5, 0.8, 1.0]
+  display_name       = "private-lab monthly budget"
+  budget_amount      = var.budget_amount
+  currency_code      = "JPY"
+  alert_thresholds   = [0.5, 0.8, 1.0]
 }
 
 # --- GCS buckets ---
