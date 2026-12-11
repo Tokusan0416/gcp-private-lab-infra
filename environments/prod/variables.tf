@@ -3,6 +3,11 @@ variable "project_id" {
   type        = string
 }
 
+variable "project_number" {
+  description = "GCP Project Number"
+  type        = string
+}
+
 variable "region" {
   description = "GCP region"
   type        = string
@@ -14,8 +19,8 @@ variable "billing_account_id" {
   type        = string
 }
 
-variable "budget_amount_usd" {
-  description = "Monthly budget amount in USD"
+variable "budget_amount" {
+  description = "Monthly budget amount"
   type        = number
-  default     = 5
+  default     = 1000
 }

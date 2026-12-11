@@ -3,14 +3,14 @@ resource "google_billing_budget" "this" {
   display_name    = var.display_name
 
   budget_filter {
-    projects = ["projects/${var.project_id}"]
-    services = var.services
+    projects        = ["projects/${var.project_number}"]
+    calendar_period = "MONTH"
   }
 
   amount {
     specified_amount {
-      currency_code = "USD"
-      units         = var.budget_amount_usd
+      currency_code = var.currency_code
+      units         = var.budget_amount
     }
   }
 
@@ -22,8 +22,11 @@ resource "google_billing_budget" "this" {
     }
   }
 
-  all_updates_rule {
-    monitoring_notification_channels = var.notification_channels
-    disable_default_iam_recipients   = false
+  dynamic "all_updates_rule" {
+    for_each = length(var.notification_channels) > 0 ? [1] : []
+    content {
+      monitoring_notification_channels = var.notification_channels
+      disable_default_iam_recipients   = false
+    }
   }
 }

@@ -8,14 +8,25 @@ variable "project_id" {
   type        = string
 }
 
+variable "project_number" {
+  description = "GCP Project Number"
+  type        = string
+}
+
 variable "display_name" {
   description = "Budget display name"
   type        = string
 }
 
-variable "budget_amount_usd" {
-  description = "Monthly budget amount in USD"
+variable "budget_amount" {
+  description = "Monthly budget amount"
   type        = number
+}
+
+variable "currency_code" {
+  description = "Currency code (e.g. JPY, USD)"
+  type        = string
+  default     = "JPY"
 }
 
 variable "alert_thresholds" {

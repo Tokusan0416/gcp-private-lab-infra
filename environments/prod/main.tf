@@ -16,8 +16,10 @@ terraform {
 }
 
 provider "google" {
-  project = var.project_id
-  region  = var.region
+  project               = var.project_id
+  region                = var.region
+  user_project_override = true
+  billing_project       = var.project_id
 }
 
 # --- BigQuery datasets ---
@@ -54,7 +56,9 @@ module "budget_overall" {
 
   billing_account_id = var.billing_account_id
   project_id         = var.project_id
-  display_name       = "private-lab monthly budget"
-  budget_amount_usd  = var.budget_amount_usd
-  alert_thresholds   = [0.5, 0.8, 1.0]
+  project_number     = var.project_number
+  display_name     = "private-lab monthly budget"
+  budget_amount    = var.budget_amount
+  currency_code    = "JPY"
+  alert_thresholds = [0.5, 0.8, 1.0]
 }
