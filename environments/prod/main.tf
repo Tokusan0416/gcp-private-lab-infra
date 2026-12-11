@@ -8,11 +8,10 @@ terraform {
     }
   }
 
-  # リモートステート（GCSバケットを使う場合はコメントを外す）
-  # backend "gcs" {
-  #   bucket = "tokusan-private-lab-tfstate"
-  #   prefix = "terraform/state"
-  # }
+  backend "gcs" {
+    bucket = "tokusan-private-lab-tfstate"
+    prefix = "terraform/state"
+  }
 }
 
 provider "google" {
